@@ -1206,6 +1206,7 @@ and marine rail hardware:
 - Running on [tablet / dedicated display] at helm / nav station; launched via `signalk-app-dock`'s local kiosk alongside Freeboard-SK (autostart) and the admin Settings page.
 - Connects to SignalK server; shows real-time wind, speed, depth, heading.
 - Its SQLite-backed history series is registered as a SignalK History API provider.
+- Dashboards for the helm, dodger, nav station and phones, with install steps: [`config/kip/`](https://github.com/zackphillips/mermug-ships-docs/tree/main/config/kip).
 
 ### Freeboard (Boat Software)
 - Capabilities confirmed working: bottom depth display, ActiveCaptain
