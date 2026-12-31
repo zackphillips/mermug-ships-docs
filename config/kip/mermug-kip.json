@@ -1,0 +1,4654 @@
+{
+ "app": {
+  "configVersion": 12,
+  "autoNightMode": true,
+  "redNightMode": true,
+  "nightModeBrightness": 0.27,
+  "isRemoteControl": false,
+  "instanceName": "",
+  "dataSets": [],
+  "splitShellEnabled": false,
+  "splitShellSide": "left",
+  "splitShellSwipeDisabled": false,
+  "splitShellWidth": 0.5,
+  "unitDefaults": {
+   "Unitless": "unitless",
+   "Speed": "knots",
+   "Flow": "l/h",
+   "Temperature": "fahrenheit",
+   "Length": "feet",
+   "Volume": "gallon",
+   "Current": "A",
+   "Potential": "V",
+   "Charge": "Ah",
+   "Power": "W",
+   "Energy": "kWh",
+   "Pressure": "mbar",
+   "Fuel Distance": "nm/l",
+   "Energy Distance": "nm/kWh",
+   "Density": "kg/m3",
+   "Time": "Hours",
+   "Angular Velocity": "deg/min",
+   "Angle": "deg",
+   "Frequency": "Hz",
+   "Ratio": "percent",
+   "Resistance": "ohm"
+  },
+  "notificationConfig": {
+   "disableNotifications": false,
+   "menuGrouping": true,
+   "security": {
+    "disableSecurity": true
+   },
+   "devices": {
+    "disableDevices": false,
+    "showNormalState": false,
+    "showNominalState": false
+   },
+   "sound": {
+    "disableSound": false,
+    "muteNormal": true,
+    "muteNominal": true,
+    "muteWarn": true,
+    "muteAlert": false,
+    "muteAlarm": false,
+    "muteEmergency": false
+   }
+  }
+ },
+ "theme": {
+  "themeName": ""
+ },
+ "dashboards": [
+  {
+   "id": "f9565d04-4956-53c8-addb-edb402772964",
+   "name": "Helm",
+   "icon": "dashboard-map",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 16,
+     "h": 24,
+     "id": "a95e3d3e-b83d-5f5a-aabb-4c23e3c5adb5",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-freeboardsk",
+       "uuid": "a95e3d3e-b83d-5f5a-aabb-4c23e3c5adb5",
+       "config": {}
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 0,
+     "w": 8,
+     "h": 5,
+     "id": "c8543179-e8ff-5d5e-a7ff-efec4466c501",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "c8543179-e8ff-5d5e-a7ff-efec4466c501",
+       "config": {
+        "displayName": "Below keel",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": true,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "sampleTime": 500,
+        "inverseYAxis": true,
+        "yScaleMin": 0,
+        "yScaleMax": 60,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.depth.belowKeel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 500,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 5,
+     "w": 8,
+     "h": 11,
+     "id": "077fe523-f8bb-5731-a671-232506cb08d6",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "077fe523-f8bb-5731-a671-232506cb08d6",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": true,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 16,
+     "w": 4,
+     "h": 4,
+     "id": "393012d6-34f0-5b4f-a10c-d0d316ef710a",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "393012d6-34f0-5b4f-a10c-d0d316ef710a",
+       "config": {
+        "displayName": "COG T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.courseOverGroundTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 16,
+     "w": 4,
+     "h": 4,
+     "id": "cb8dbdea-a555-5bed-ab10-edcc1e6cb2e0",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "cb8dbdea-a555-5bed-ab10-edcc1e6cb2e0",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 20,
+     "w": 4,
+     "h": 4,
+     "id": "d7e508a4-0031-5638-a5ac-991df4b71fca",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "d7e508a4-0031-5638-a5ac-991df4b71fca",
+       "config": {
+        "displayName": "Bearing to WP T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.bearingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "w": 4,
+     "h": 4,
+     "id": "56793227-4520-57c9-a10d-cb152e0ebb7b",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "56793227-4520-57c9-a10d-cb152e0ebb7b",
+       "config": {
+        "displayName": "Distance to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.distance",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d0b3a9f9-e77f-5604-a359-6e8e43436d15",
+   "name": "Start",
+   "icon": "dashboard-activity-chart",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "h": 12,
+     "id": "9a423764-3bb8-52fe-afda-acb9d25d2390",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-racer-timer",
+       "uuid": "9a423764-3bb8-52fe-afda-acb9d25d2390",
+       "config": {
+        "displayName": "TTS",
+        "playBeeps": true,
+        "filterSelfPaths": true,
+        "color": "contrast"
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 12,
+     "w": 12,
+     "h": 12,
+     "id": "5db4a9e4-23d8-508f-a3b9-eff947c8084a",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-racer-line",
+       "uuid": "5db4a9e4-23d8-508f-a3b9-eff947c8084a",
+       "config": {
+        "displayName": "DTS",
+        "playBeeps": true,
+        "filterSelfPaths": true,
+        "convertUnitTo": "m",
+        "numDecimal": 0,
+        "color": "contrast"
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "w": 12,
+     "h": 18,
+     "id": "dd2d31e0-441e-531b-a6d5-be8e6fca26da",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "dd2d31e0-441e-531b-a6d5-be8e6fca26da",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 18,
+     "w": 6,
+     "h": 6,
+     "id": "41aadd00-f86c-507e-a6bd-7cbc4923b058",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "41aadd00-f86c-507e-a6bd-7cbc4923b058",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 18,
+     "y": 18,
+     "w": 6,
+     "h": 6,
+     "id": "2c33ec7f-85b0-59fc-a23c-9489ccd87b17",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "2c33ec7f-85b0-59fc-a23c-9489ccd87b17",
+       "config": {
+        "displayName": "Current",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.current.drift",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b4fbb23b-4e45-5427-a335-176927105cf9",
+   "name": "Race",
+   "icon": "dashboard-beating-starboard",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "h": 24,
+     "id": "cf9a0cfc-3eaa-5695-af70-583cbca1abe8",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "cf9a0cfc-3eaa-5695-af70-583cbca1abe8",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 0,
+     "w": 10,
+     "h": 8,
+     "id": "586b033d-bde6-5c25-a206-b00a2d386e49",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "586b033d-bde6-5c25-a206-b00a2d386e49",
+       "config": {
+        "displayName": "% polar",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.performance.polarSpeedRatio",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 8,
+     "w": 10,
+     "h": 8,
+     "id": "3cebe3bb-ec93-58cf-a677-90285320d97c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "3cebe3bb-ec93-58cf-a677-90285320d97c",
+       "config": {
+        "displayName": "TWA",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.angleTrueWater",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "w": 10,
+     "h": 8,
+     "id": "b89acae4-5ab8-5963-a07c-272c2aefd858",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "b89acae4-5ab8-5963-a07c-272c2aefd858",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fc3cf5f7-74bd-5e5e-a253-53a6ae23f0c4",
+   "name": "Race data",
+   "icon": "dashboard-digital-meter",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "6f19c57e-3226-5aee-ab58-6109459e2518",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "6f19c57e-3226-5aee-ab58-6109459e2518",
+       "config": {
+        "displayName": "% polar",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.performance.polarSpeedRatio",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "f71fd50d-c5d7-5140-a743-5839b3cb6ff5",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "f71fd50d-c5d7-5140-a743-5839b3cb6ff5",
+       "config": {
+        "displayName": "Polar speed",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.performance.polarSpeed",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
+       "config": {
+        "displayName": "VMG",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.performance.velocityMadeGood",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 8,
+     "w": 8,
+     "h": 8,
+     "id": "791bded9-cc41-532d-a3d2-5dd022111775",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "791bded9-cc41-532d-a3d2-5dd022111775",
+       "config": {
+        "displayName": "TWA",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.angleTrueWater",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "w": 8,
+     "h": 8,
+     "id": "f5d8cdd7-52d0-5e44-afe9-0a1b6025e66c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "f5d8cdd7-52d0-5e44-afe9-0a1b6025e66c",
+       "config": {
+        "displayName": "Target TWA",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.performance.targetAngle",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "w": 8,
+     "h": 8,
+     "id": "ef6226ad-4a06-5228-aca7-909a21e8445e",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "ef6226ad-4a06-5228-aca7-909a21e8445e",
+       "config": {
+        "displayName": "Heel",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "orange",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.attitude.roll",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "31c3bb71-6003-570e-a4c5-90325e018b00",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "31c3bb71-6003-570e-a4c5-90325e018b00",
+       "config": {
+        "displayName": "Bearing to WP T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.bearingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "e6af6c9d-efd7-5145-aa4b-7e37746d121e",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "e6af6c9d-efd7-5145-aa4b-7e37746d121e",
+       "config": {
+        "displayName": "Distance to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.distance",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "e6a62e45-5101-5278-ae3e-97bc70a7d987",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "e6a62e45-5101-5278-ae3e-97bc70a7d987",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "4ec9f3ce-bfff-5788-ab4b-3960e5d69aa4",
+   "name": "Waypoint",
+   "icon": "dashboard-pin",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "h": 24,
+     "id": "2dd537a4-3141-5b5b-a470-8a9295d0bf73",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "2dd537a4-3141-5b5b-a470-8a9295d0bf73",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": true,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 0,
+     "w": 10,
+     "h": 8,
+     "id": "357045d9-30d7-501c-a918-799080d16357",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "357045d9-30d7-501c-a918-799080d16357",
+       "config": {
+        "displayName": "Bearing to WP T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.bearingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 8,
+     "w": 10,
+     "h": 8,
+     "id": "b3248934-b19e-5dc7-adc1-8dc8abbbc3a8",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "b3248934-b19e-5dc7-adc1-8dc8abbbc3a8",
+       "config": {
+        "displayName": "Distance to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.distance",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "w": 5,
+     "h": 4,
+     "id": "004c307d-48fa-5ab2-a13d-e87cf8d1def7",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "004c307d-48fa-5ab2-a13d-e87cf8d1def7",
+       "config": {
+        "displayName": "VMG to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.velocityMadeGood",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 19,
+     "y": 16,
+     "w": 5,
+     "h": 4,
+     "id": "c193b8ad-44ec-5d16-a71e-dffb47fe6f05",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "c193b8ad-44ec-5d16-a71e-dffb47fe6f05",
+       "config": {
+        "displayName": "Cross track",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.crossTrackError",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "11140678-6a01-5855-ab20-86fa153e78a3",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "11140678-6a01-5855-ab20-86fa153e78a3",
+       "config": {
+        "displayName": "ETA",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "purple",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.course.calcValues.estimatedTimeOfArrival",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 19,
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "1c4f2c79-483d-5449-aafe-4c96a7f83301",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "1c4f2c79-483d-5449-aafe-4c96a7f83301",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "9f691ff9-1bf5-5a4b-a993-d24e8fd5d3d9",
+   "name": "Wind",
+   "icon": "dashboard-chart",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 15,
+     "h": 24,
+     "id": "631dc07b-72a1-5d7f-ad48-77439a53c2ff",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-windtrends-chart",
+       "uuid": "631dc07b-72a1-5d7f-ad48-77439a53c2ff",
+       "config": {
+        "filterSelfPaths": true,
+        "color": "contrast",
+        "timeScale": "Last 30 Minutes"
+       }
+      }
+     }
+    },
+    {
+     "x": 15,
+     "y": 0,
+     "w": 9,
+     "h": 13,
+     "id": "1825eeb9-c405-5b76-a15d-e10b60454475",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "1825eeb9-c405-5b76-a15d-e10b60454475",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 15,
+     "y": 13,
+     "w": 9,
+     "h": 7,
+     "id": "a7caddb5-09ca-50d1-a094-f55881e38a96",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-data-chart",
+       "uuid": "a7caddb5-09ca-50d1-a094-f55881e38a96",
+       "config": {
+        "displayName": "TWS, 3 h",
+        "filterSelfPaths": true,
+        "datachartPath": "self.environment.wind.speedTrue",
+        "datachartSource": "default",
+        "convertUnitTo": "knots",
+        "timeScale": "hour",
+        "period": 3,
+        "numDecimal": 1,
+        "color": "blue",
+        "datasetAverageArray": "sma",
+        "showAverageData": true,
+        "showDatasetAverageValueLine": true,
+        "showLabel": true,
+        "showTimeScale": true,
+        "showYScale": true,
+        "startScaleAtZero": true,
+        "showDatasetMaximumValueLine": true
+       }
+      }
+     }
+    },
+    {
+     "x": 15,
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "87766931-4609-5937-a9a1-02f220e8db99",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "87766931-4609-5937-a9a1-02f220e8db99",
+       "config": {
+        "displayName": "TWA",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.angleTrueWater",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "w": 4,
+     "h": 4,
+     "id": "f40250d8-aba1-5385-a32c-aaa589225069",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "f40250d8-aba1-5385-a32c-aaa589225069",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "5e0576a2-9ee9-5bea-a7bf-fb11d91acca6",
+   "name": "Cabin",
+   "icon": "dashboard-diesel-pump",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "e050871f-196c-5366-a2fe-e60d36710172",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "e050871f-196c-5366-a2fe-e60d36710172",
+       "config": {
+        "displayName": "Fuel*",
+        "filterSelfPaths": true,
+        "color": "orange",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.fuel.0.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "2d4fffe8-4813-5db1-af37-aee99c11823c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "2d4fffe8-4813-5db1-af37-aee99c11823c",
+       "config": {
+        "displayName": "Reserve",
+        "filterSelfPaths": true,
+        "color": "orange",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.fuel.reserve.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "34e91a14-c84c-5e31-ad1b-8091697d8cf7",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "34e91a14-c84c-5e31-ad1b-8091697d8cf7",
+       "config": {
+        "displayName": "Water aft",
+        "filterSelfPaths": true,
+        "color": "blue",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.freshWater.0.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 9,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "eb69a9fd-8ac8-517f-ae90-f297e6405a4f",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "eb69a9fd-8ac8-517f-ae90-f297e6405a4f",
+       "config": {
+        "displayName": "Water fwd",
+        "filterSelfPaths": true,
+        "color": "blue",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.freshWater.1.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "26c82d35-6d7d-5cf6-a91a-961127aa78b5",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "26c82d35-6d7d-5cf6-a91a-961127aa78b5",
+       "config": {
+        "displayName": "Black",
+        "filterSelfPaths": true,
+        "color": "purple",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.blackwater.stern.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 15,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "0373506f-595e-56af-ad9c-f5cf1a925731",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "0373506f-595e-56af-ad9c-f5cf1a925731",
+       "config": {
+        "displayName": "Bilge",
+        "filterSelfPaths": true,
+        "color": "pink",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.liveWell.0.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 18,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "7ae3868c-fe74-5c47-a5de-3d25301bcc71",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "7ae3868c-fe74-5c47-a5de-3d25301bcc71",
+       "config": {
+        "displayName": "Prop A",
+        "filterSelfPaths": true,
+        "color": "green",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.propane.a.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 21,
+     "y": 0,
+     "w": 3,
+     "h": 15,
+     "id": "8838115b-f12a-50be-a195-369c66681926",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-gauge-ng-linear",
+       "uuid": "8838115b-f12a-50be-a195-369c66681926",
+       "config": {
+        "displayName": "Prop B",
+        "filterSelfPaths": true,
+        "color": "green",
+        "ignoreZones": false,
+        "numInt": 1,
+        "numDecimal": 0,
+        "displayScale": {
+         "lower": 0,
+         "upper": 100,
+         "type": "linear"
+        },
+        "gauge": {
+         "type": "ngLinear",
+         "subType": "vertical",
+         "highlightsWidth": 5,
+         "enableTicks": true,
+         "enableNeedle": false
+        },
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.propane.b.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 15,
+     "w": 6,
+     "h": 9,
+     "id": "211afa24-78a1-5aa8-aa7a-fc692c533681",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "211afa24-78a1-5aa8-aa7a-fc692c533681",
+       "config": {
+        "displayName": "House battery",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.capacity.stateOfCharge",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 6,
+     "y": 15,
+     "w": 6,
+     "h": 9,
+     "id": "8a65b712-9c8f-556f-ae3c-f9cb24180be2",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "8a65b712-9c8f-556f-ae3c-f9cb24180be2",
+       "config": {
+        "displayName": "House current",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.current",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "A",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "A",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 15,
+     "w": 6,
+     "h": 9,
+     "id": "1b906772-6a0d-5f7e-a1d0-1f72e29406e2",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "1b906772-6a0d-5f7e-a1d0-1f72e29406e2",
+       "config": {
+        "displayName": "Fridge",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.inside.refridgerator.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 18,
+     "y": 15,
+     "w": 6,
+     "h": 9,
+     "id": "0c497015-bac4-5656-aced-c50fab287c04",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "0c497015-bac4-5656-aced-c50fab287c04",
+       "config": {
+        "displayName": "Freezer",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.inside.freezer.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "94f69188-7d18-57e7-a8f9-566033630d99",
+   "name": "Power",
+   "icon": "dashboard-car-battery",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "h": 7,
+     "id": "da101933-4807-517b-a3f5-747cec0a6ed7",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-bms",
+       "uuid": "da101933-4807-517b-a3f5-747cec0a6ed7",
+       "config": {
+        "color": "contrast",
+        "ignoreZones": false
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "w": 8,
+     "h": 11,
+     "id": "5936d614-ddc3-5236-a2fd-77c57c58b487",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-solar-charger",
+       "uuid": "5936d614-ddc3-5236-a2fd-77c57c58b487",
+       "config": {
+        "color": "yellow",
+        "ignoreZones": false
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "w": 16,
+     "h": 9,
+     "id": "01e09298-3c71-565b-adc5-b9aba2f47035",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-data-chart",
+       "uuid": "01e09298-3c71-565b-adc5-b9aba2f47035",
+       "config": {
+        "displayName": "House current, 12 h",
+        "filterSelfPaths": true,
+        "datachartPath": "self.electrical.batteries.house.current",
+        "datachartSource": "default",
+        "convertUnitTo": "A",
+        "timeScale": "hour",
+        "period": 12,
+        "numDecimal": 1,
+        "color": "orange",
+        "datasetAverageArray": "sma",
+        "showAverageData": true,
+        "showDatasetAverageValueLine": true,
+        "showLabel": true,
+        "showTimeScale": true,
+        "showYScale": true,
+        "yScaleSuggestedMin": -10,
+        "yScaleSuggestedMax": 10
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 9,
+     "w": 16,
+     "h": 9,
+     "id": "a66cc50c-7095-5a45-a9b1-3ddeee224849",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-data-chart",
+       "uuid": "a66cc50c-7095-5a45-a9b1-3ddeee224849",
+       "config": {
+        "displayName": "House voltage, 12 h",
+        "filterSelfPaths": true,
+        "datachartPath": "self.electrical.batteries.house.voltage",
+        "datachartSource": "default",
+        "convertUnitTo": "V",
+        "timeScale": "hour",
+        "period": 12,
+        "numDecimal": 2,
+        "color": "contrast",
+        "datasetAverageArray": "sma",
+        "showAverageData": true,
+        "showDatasetAverageValueLine": true,
+        "showLabel": true,
+        "showTimeScale": true,
+        "showYScale": true,
+        "yScaleSuggestedMin": 12,
+        "yScaleSuggestedMax": 14.5
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 18,
+     "w": 5,
+     "h": 6,
+     "id": "407c2bcb-94d3-54cd-a788-a6c88d1ea877",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "407c2bcb-94d3-54cd-a788-a6c88d1ea877",
+       "config": {
+        "displayName": "House volts",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.voltage",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "V",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "V",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 5,
+     "y": 18,
+     "w": 5,
+     "h": 6,
+     "id": "8ce1cb1e-8603-5db3-aeb8-748d4fc8dc4c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "8ce1cb1e-8603-5db3-aeb8-748d4fc8dc4c",
+       "config": {
+        "displayName": "Used since full",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.capacity.dischargeSinceFull",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "Ah",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "C",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 10,
+     "y": 18,
+     "w": 5,
+     "h": 6,
+     "id": "cb136538-c54e-5477-ac2e-d3b9a1230042",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "cb136538-c54e-5477-ac2e-d3b9a1230042",
+       "config": {
+        "displayName": "Hours left",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.capacity.timeRemaining",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "Hours",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 15,
+     "y": 18,
+     "w": 5,
+     "h": 6,
+     "id": "0c2158d5-f957-5faa-a617-8d871716afc9",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "0c2158d5-f957-5faa-a617-8d871716afc9",
+       "config": {
+        "displayName": "Battery power",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.power",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "W",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "W",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "629b6f21-33df-5d65-a7c9-7f4d7589a160",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "629b6f21-33df-5d65-a7c9-7f4d7589a160",
+       "config": {
+        "displayName": "Solar today",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.solar.bimini.yieldToday",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "kWh",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "J",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "897a2c1c-b533-5e28-a092-589d470a1175",
+   "name": "Anchor",
+   "icon": "dashboard-anchor",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "h": 24,
+     "id": "45182b62-7e4e-5334-a034-b03455b47fe1",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-anchor-alarm",
+       "uuid": "45182b62-7e4e-5334-a034-b03455b47fe1",
+       "config": {}
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "w": 6,
+     "h": 6,
+     "id": "80e2de06-c444-5745-a3ef-38983677b62d",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "80e2de06-c444-5745-a3ef-38983677b62d",
+       "config": {
+        "displayName": "Below keel",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": true,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.depth.belowKeel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 6,
+     "id": "ca849e0b-ad96-5ea6-a15c-9b4756a68965",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "ca849e0b-ad96-5ea6-a15c-9b4756a68965",
+       "config": {
+        "displayName": "Total depth",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.depth.belowSurface",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "w": 4,
+     "h": 5,
+     "id": "69bb9117-e371-5673-a9ef-e6b4c8a508c3",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "69bb9117-e371-5673-a9ef-e6b4c8a508c3",
+       "config": {
+        "displayName": "Tide now",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightNow",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 6,
+     "w": 4,
+     "h": 5,
+     "id": "1cd37dac-80a4-56c0-a039-f1a917bb224d",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "1cd37dac-80a4-56c0-a039-f1a917bb224d",
+       "config": {
+        "displayName": "Next low",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightLow",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 6,
+     "w": 4,
+     "h": 5,
+     "id": "9198c700-7fa9-56a2-a837-3bc96bfacdc2",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "9198c700-7fa9-56a2-a837-3bc96bfacdc2",
+       "config": {
+        "displayName": "Next high",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightHigh",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 11,
+     "w": 12,
+     "h": 7,
+     "id": "dd131f63-d0b6-5507-a98d-9b96729b8eb3",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-data-chart",
+       "uuid": "dd131f63-d0b6-5507-a98d-9b96729b8eb3",
+       "config": {
+        "displayName": "Apparent wind, 12 h",
+        "filterSelfPaths": true,
+        "datachartPath": "self.environment.wind.speedApparent",
+        "datachartSource": "default",
+        "convertUnitTo": "knots",
+        "timeScale": "hour",
+        "period": 12,
+        "numDecimal": 1,
+        "color": "contrast",
+        "datasetAverageArray": "sma",
+        "showAverageData": true,
+        "showDatasetAverageValueLine": true,
+        "showLabel": true,
+        "showTimeScale": true,
+        "showYScale": true,
+        "startScaleAtZero": true,
+        "showDatasetMaximumValueLine": true
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "fbd48a0b-0886-5286-ad35-6d7973b3ca06",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "fbd48a0b-0886-5286-ad35-6d7973b3ca06",
+       "config": {
+        "displayName": "AWS",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": true,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.speedApparent",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "6301e5d8-2e13-508d-a190-b08faa5645a2",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "6301e5d8-2e13-508d-a190-b08faa5645a2",
+       "config": {
+        "displayName": "Heading T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.headingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "3d2a90ef-9fac-5811-afc7-5ee0203e6e95",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "3d2a90ef-9fac-5811-afc7-5ee0203e6e95",
+       "config": {
+        "displayName": "House battery",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.capacity.stateOfCharge",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "15ccd488-65f7-5ad4-af6f-457261a3dded",
+   "name": "Info",
+   "icon": "dashboard-weather",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "a2244b6b-4a56-5629-a66c-f51a3e47eacd",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "a2244b6b-4a56-5629-a66c-f51a3e47eacd",
+       "config": {
+        "displayName": "Local time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "b7106197-b668-582c-a925-c2440930334e",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "b7106197-b668-582c-a925-c2440930334e",
+       "config": {
+        "displayName": "Date",
+        "filterSelfPaths": true,
+        "dateFormat": "EEE MMM d",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 0,
+     "w": 8,
+     "h": 8,
+     "id": "467caa9f-6514-5dab-a7ad-e8240062daa1",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-position",
+       "uuid": "467caa9f-6514-5dab-a7ad-e8240062daa1",
+       "config": {
+        "displayName": "Position",
+        "color": "contrast"
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "1b4aef40-007a-50c2-ac57-b9cbf6018d09",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "1b4aef40-007a-50c2-ac57-b9cbf6018d09",
+       "config": {
+        "displayName": "Tide now",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightNow",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "95d5a9e2-a668-5384-adce-d60438ce892c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "95d5a9e2-a668-5384-adce-d60438ce892c",
+       "config": {
+        "displayName": "Tide",
+        "filterSelfPaths": true,
+        "color": "blue",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.environment.tide.state",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "7c1de9a8-3f32-57d7-a779-1ee12734a323",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "7c1de9a8-3f32-57d7-a779-1ee12734a323",
+       "config": {
+        "displayName": "High at",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "blue",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.environment.tide.timeHigh",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "059ee442-5e85-5b01-a44a-885430b2dc93",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "059ee442-5e85-5b01-a44a-885430b2dc93",
+       "config": {
+        "displayName": "High",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightHigh",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "bc19908a-9797-54a4-a4ed-e30f8f656236",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "bc19908a-9797-54a4-a4ed-e30f8f656236",
+       "config": {
+        "displayName": "Low at",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "blue",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.environment.tide.timeLow",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 8,
+     "w": 4,
+     "h": 5,
+     "id": "7339ecf5-79e4-522b-a9e4-b7a51fae7233",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "7339ecf5-79e4-522b-a9e4-b7a51fae7233",
+       "config": {
+        "displayName": "Low",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightLow",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 13,
+     "w": 6,
+     "h": 5,
+     "id": "216464e6-8e0c-5e8b-ac98-3f4b648fc49b",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "216464e6-8e0c-5e8b-ac98-3f4b648fc49b",
+       "config": {
+        "displayName": "Next sunrise",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "yellow",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.environment.sunlight.times.nextSunrise",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 6,
+     "y": 13,
+     "w": 6,
+     "h": 5,
+     "id": "24ca28f0-4e80-5845-a980-852e365c0856",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "24ca28f0-4e80-5845-a980-852e365c0856",
+       "config": {
+        "displayName": "Next sunset",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "yellow",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.environment.sunlight.times.nextSunset",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 13,
+     "w": 6,
+     "h": 5,
+     "id": "ac698308-9a6d-5006-a559-8941f8782fd6",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "ac698308-9a6d-5006-a559-8941f8782fd6",
+       "config": {
+        "displayName": "Moon",
+        "filterSelfPaths": true,
+        "color": "grey",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.environment.moon.phaseName",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 18,
+     "y": 13,
+     "w": 6,
+     "h": 5,
+     "id": "4ded6ebe-4f65-5dba-ac7c-b21374c0c5ad",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "4ded6ebe-4f65-5dba-ac7c-b21374c0c5ad",
+       "config": {
+        "displayName": "Moon lit",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "grey",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.moon.fraction",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "b181c90e-101c-5043-a33a-56d9ae426a93",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "b181c90e-101c-5043-a33a-56d9ae426a93",
+       "config": {
+        "displayName": "Outside",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.outside.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 4,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "015b6daa-8fe2-589f-a679-04ba33af5146",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "015b6daa-8fe2-589f-a679-04ba33af5146",
+       "config": {
+        "displayName": "Water",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.water.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "def18fe9-0444-56f3-a076-be98d3147853",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "def18fe9-0444-56f3-a076-be98d3147853",
+       "config": {
+        "displayName": "Trip",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.trip.log",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "37cc6957-9891-5f57-a2c7-72a3f79940ae",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "37cc6957-9891-5f57-a2c7-72a3f79940ae",
+       "config": {
+        "displayName": "Log",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.log",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "1a218ca0-ad40-58fb-a6ae-828c82afe0d9",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "1a218ca0-ad40-58fb-a6ae-828c82afe0d9",
+       "config": {
+        "displayName": "State",
+        "filterSelfPaths": true,
+        "color": "green",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.navigation.state",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "deab13fe-796d-585a-a74c-c5e478ca1735",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "deab13fe-796d-585a-a74c-c5e478ca1735",
+       "config": {
+        "displayName": "Tide station",
+        "filterSelfPaths": true,
+        "color": "blue",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.environment.tide.stationName",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "685d6f99-298d-5c94-af00-300ce2364e16",
+   "name": "Diagnostics",
+   "icon": "dashboard-switchboard",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "h": 24,
+     "id": "afbf0c3c-f830-5d16-a0c4-41d68dfe3180",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-zones-state-panel",
+       "uuid": "afbf0c3c-f830-5d16-a0c4-41d68dfe3180",
+       "config": {
+        "displayName": "Alarm zones",
+        "showLabel": true,
+        "filterSelfPaths": true,
+        "color": "contrast",
+        "zonesOnlyPaths": true,
+        "putEnable": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": [
+         {
+          "description": "House battery",
+          "path": "self.electrical.batteries.house.capacity.stateOfCharge",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "07590564-bbaa-55a7-ae96-e6873c819824"
+         },
+         {
+          "description": "Main fuel",
+          "path": "self.tanks.fuel.0.currentVolume",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "5242a5a3-6086-5b79-aa01-fd47a5813846"
+         },
+         {
+          "description": "Bilge",
+          "path": "self.tanks.liveWell.0.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "622b6605-4765-5de7-a717-5eba42276a16"
+         },
+         {
+          "description": "Propane B",
+          "path": "self.tanks.propane.b.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "bc35610d-8fc8-5b01-a729-6fc05ad97cde"
+         },
+         {
+          "description": "Fridge",
+          "path": "self.environment.inside.refridgerator.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "78a09213-c84a-5a20-a1aa-edae5913777d"
+         },
+         {
+          "description": "Freezer",
+          "path": "self.environment.inside.freezer.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "22a02929-8e44-5748-a90d-6dcf9e3a63ee"
+         },
+         {
+          "description": "Cabin",
+          "path": "self.environment.inside.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "53fff94b-3f7b-5fed-a4d4-1e85fc19c283"
+         },
+         {
+          "description": "Pi SD card",
+          "path": "self.environment.rpi.sd.utilisation",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "zonesOnlyPaths": true,
+          "sampleTime": 1000,
+          "pathID": "cda6ca56-3b28-579f-aade-2491a624bacb"
+         }
+        ],
+        "multiChildCtrls": [
+         {
+          "ctrlLabel": "House battery",
+          "type": "4",
+          "pathID": "07590564-bbaa-55a7-ae96-e6873c819824",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Main fuel",
+          "type": "4",
+          "pathID": "5242a5a3-6086-5b79-aa01-fd47a5813846",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Bilge",
+          "type": "4",
+          "pathID": "622b6605-4765-5de7-a717-5eba42276a16",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Propane B",
+          "type": "4",
+          "pathID": "bc35610d-8fc8-5b01-a729-6fc05ad97cde",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Fridge",
+          "type": "4",
+          "pathID": "78a09213-c84a-5a20-a1aa-edae5913777d",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Freezer",
+          "type": "4",
+          "pathID": "22a02929-8e44-5748-a90d-6dcf9e3a63ee",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Cabin",
+          "type": "4",
+          "pathID": "53fff94b-3f7b-5fed-a4d4-1e85fc19c283",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         },
+         {
+          "ctrlLabel": "Pi SD card",
+          "type": "4",
+          "pathID": "cda6ca56-3b28-579f-aade-2491a624bacb",
+          "color": "contrast",
+          "isNumeric": true,
+          "value": null
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "x": 7,
+     "y": 0,
+     "w": 5,
+     "h": 6,
+     "id": "cc4ad918-e606-523a-a63b-3d63f34a05a9",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "cc4ad918-e606-523a-a63b-3d63f34a05a9",
+       "config": {
+        "displayName": "Fuel cap (40)",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "orange",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.fuel.0.capacity",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "gallon",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m3",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "w": 4,
+     "h": 6,
+     "id": "74aeed96-9276-5925-ad5e-d0aa2a358581",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "74aeed96-9276-5925-ad5e-d0aa2a358581",
+       "config": {
+        "displayName": "N2K rate",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.providers.can0.deltaRate",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "Hz",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "Hz",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 0,
+     "w": 4,
+     "h": 6,
+     "id": "5ba66f86-6187-5862-ae7e-c75c273cc7e3",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "5ba66f86-6187-5862-ae7e-c75c273cc7e3",
+       "config": {
+        "displayName": "GPS puck rate",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.providers.gpspuck.deltaRate",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "Hz",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "Hz",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 0,
+     "w": 4,
+     "h": 6,
+     "id": "7a22e814-ea31-5542-a9c8-eef2f80c159c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "7a22e814-ea31-5542-a9c8-eef2f80c159c",
+       "config": {
+        "displayName": "Internet ms",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.internet.ping.latency",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "unitless",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": null,
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "w": 5,
+     "h": 6,
+     "id": "d2a0043f-76b1-5faf-a03d-b9b8588eb7fe",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "d2a0043f-76b1-5faf-a03d-b9b8588eb7fe",
+       "config": {
+        "displayName": "Pi CPU temp",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.rpi.cpu.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "w": 4,
+     "h": 6,
+     "id": "c5c34633-d4db-5711-abac-5ed3b0d439ee",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "c5c34633-d4db-5711-abac-5ed3b0d439ee",
+       "config": {
+        "displayName": "Pi CPU",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.rpi.cpu.utilisation",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 6,
+     "w": 4,
+     "h": 6,
+     "id": "3b5a830a-b280-5832-a7ea-7f28e5548a19",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "3b5a830a-b280-5832-a7ea-7f28e5548a19",
+       "config": {
+        "displayName": "Pi memory",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.rpi.memory.utilisation",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 6,
+     "w": 4,
+     "h": 6,
+     "id": "46199c5f-9b32-5d2d-a097-1cc8e15ad4a9",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "46199c5f-9b32-5d2d-a097-1cc8e15ad4a9",
+       "config": {
+        "displayName": "Pi SD used",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.rpi.sd.utilisation",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "w": 5,
+     "h": 6,
+     "id": "f2f3f719-fd15-540b-aafd-7529f37670d7",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "f2f3f719-fd15-540b-aafd-7529f37670d7",
+       "config": {
+        "displayName": "Satellites",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.gnss.satellites",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "unitless",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": null,
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "w": 4,
+     "h": 6,
+     "id": "d8b6d01f-9eed-5886-a9f4-37dd77e65260",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "d8b6d01f-9eed-5886-a9f4-37dd77e65260",
+       "config": {
+        "displayName": "HDOP",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "green",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.gnss.horizontalDilution",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "unitless",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": null,
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 12,
+     "w": 8,
+     "h": 6,
+     "id": "a8b14223-6ca5-5289-ab0c-a9a19bd8fc8b",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "a8b14223-6ca5-5289-ab0c-a9a19bd8fc8b",
+       "config": {
+        "displayName": "GPS fix",
+        "filterSelfPaths": true,
+        "color": "green",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.navigation.gnss.methodQuality",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 7,
+     "y": 18,
+     "w": 3,
+     "h": 6,
+     "id": "30e4dc17-e4ef-5bfc-aba3-2c9ee0d33c5c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "30e4dc17-e4ef-5bfc-aba3-2c9ee0d33c5c",
+       "config": {
+        "displayName": "Fuel puck",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.sensors.fuel_reserve_D3_D4_D2_7D_A9_EC.battery.strength",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 10,
+     "y": 18,
+     "w": 3,
+     "h": 6,
+     "id": "bfcd7575-c6d1-5ff1-af09-6a9ee995d696",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "bfcd7575-c6d1-5ff1-af09-6a9ee995d696",
+       "config": {
+        "displayName": "Black puck",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.sensors.blackwater_stern_D3_8C_0D_58_BA_27.battery.strength",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 13,
+     "y": 18,
+     "w": 3,
+     "h": 6,
+     "id": "23f3aa6a-cc4d-595a-aa4c-d1b8c5ee0a2a",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "23f3aa6a-cc4d-595a-aa4c-d1b8c5ee0a2a",
+       "config": {
+        "displayName": "Prop B puck",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.sensors.propane_b_CD_A5_8E_1A_0E_FC.battery.strength",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "5d59b94a-eea6-53f9-a03f-109a14b50e1c",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "5d59b94a-eea6-53f9-a03f-109a14b50e1c",
+       "config": {
+        "displayName": "Engine RPM",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.propulsion.port.revolutions",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "rpm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "Hz",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 18,
+     "w": 4,
+     "h": 6,
+     "id": "6f0de186-578a-540b-ac00-d978095b5165",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "6f0de186-578a-540b-ac00-d978095b5165",
+       "config": {
+        "displayName": "Engine hours",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.propulsion.port.runTime",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "Hours",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "3866dcbf-d0c9-559f-ab82-016b40147c16",
+   "name": "Phone",
+   "icon": "dashboard-dashboard",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "h": 4,
+     "id": "9b176e6f-9a01-5e5b-ab34-4a54606ec289",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "9b176e6f-9a01-5e5b-ab34-4a54606ec289",
+       "config": {
+        "displayName": "Below keel",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.depth.belowKeel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "w": 12,
+     "h": 4,
+     "id": "02dc9e89-f33b-5319-ab2f-b25d863e4f99",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "02dc9e89-f33b-5319-ab2f-b25d863e4f99",
+       "config": {
+        "displayName": "SOG",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.speedOverGround",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "w": 12,
+     "h": 4,
+     "id": "b6015036-d75d-5994-ac25-c59ea65b4ce6",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "b6015036-d75d-5994-ac25-c59ea65b4ce6",
+       "config": {
+        "displayName": "TWS",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": true,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.speedTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 4,
+     "w": 12,
+     "h": 4,
+     "id": "6e2a7151-9440-51be-a57e-ef77eeab6546",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "6e2a7151-9440-51be-a57e-ef77eeab6546",
+       "config": {
+        "displayName": "TWD",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.directionTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 8,
+     "w": 12,
+     "h": 4,
+     "id": "aec4fc8a-bd4c-535d-ab17-2618b6292636",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "aec4fc8a-bd4c-535d-ab17-2618b6292636",
+       "config": {
+        "displayName": "House battery",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.capacity.stateOfCharge",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 8,
+     "w": 12,
+     "h": 4,
+     "id": "d098bc2f-a23a-54a6-aafc-987186a77635",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "d098bc2f-a23a-54a6-aafc-987186a77635",
+       "config": {
+        "displayName": "House current",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "contrast",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.electrical.batteries.house.current",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "A",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "A",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 12,
+     "w": 12,
+     "h": 4,
+     "id": "4060cc96-83a4-51b9-ada6-66f60b900ac8",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "4060cc96-83a4-51b9-ada6-66f60b900ac8",
+       "config": {
+        "displayName": "Bilge",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "pink",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.liveWell.0.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "w": 12,
+     "h": 4,
+     "id": "e001fb72-d4d8-5f0e-aaaf-e8dcf3d59f8d",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "e001fb72-d4d8-5f0e-aaaf-e8dcf3d59f8d",
+       "config": {
+        "displayName": "Fuel reserve",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "orange",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.tanks.fuel.reserve.currentLevel",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "percent",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 16,
+     "w": 12,
+     "h": 4,
+     "id": "d929d5a2-bfbf-5300-a187-54f4c31f0d6a",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "d929d5a2-bfbf-5300-a187-54f4c31f0d6a",
+       "config": {
+        "displayName": "Fridge",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.inside.refridgerator.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 12,
+     "y": 16,
+     "w": 12,
+     "h": 4,
+     "id": "9e38b30f-5201-5df1-a1af-48827fc3dcbc",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "9e38b30f-5201-5df1-a1af-48827fc3dcbc",
+       "config": {
+        "displayName": "Freezer",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.inside.freezer.temperature",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "fahrenheit",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "K",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 20,
+     "w": 8,
+     "h": 4,
+     "id": "bc7544eb-660e-5133-ab83-7c3ae7189354",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "bc7544eb-660e-5133-ab83-7c3ae7189354",
+       "config": {
+        "displayName": "Tide now",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "blue",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.tide.heightNow",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 20,
+     "w": 8,
+     "h": 4,
+     "id": "c21d5e0d-0c76-523c-a30f-44428ee79c23",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "c21d5e0d-0c76-523c-a30f-44428ee79c23",
+       "config": {
+        "displayName": "Tide",
+        "filterSelfPaths": true,
+        "color": "blue",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.environment.tide.state",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 20,
+     "w": 8,
+     "h": 4,
+     "id": "4a202087-cbdd-51cc-a159-ed0eb8b17bc2",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-text",
+       "uuid": "4a202087-cbdd-51cc-a159-ed0eb8b17bc2",
+       "config": {
+        "displayName": "State",
+        "filterSelfPaths": true,
+        "color": "green",
+        "enableTimeout": false,
+        "dataTimeout": 5,
+        "paths": {
+         "stringPath": {
+          "description": "String Data",
+          "path": "self.navigation.state",
+          "source": "default",
+          "pathType": "string",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,3 +2,7 @@
 docs/index.json
 _site/
 .DS_Store
+
+# KIP configs downloaded from or merged for the boat
+config/kip/KipConfig.json
+config/kip/merged-kip.json
